@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.ReelBoost" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">#F107A3</item>
+        <item name="colorSecondary">#7B2FF7</item>
+        <item name="android:windowBackground">#0F0B1E</item>
+        <item name="android:statusBarColor">#7B2FF7</item>
+        <item name="android:navigationBarColor">#0F0B1E</item>
+    </style>
+</resources>

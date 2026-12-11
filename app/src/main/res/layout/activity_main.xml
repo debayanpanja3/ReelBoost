@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_header"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="22dp">
+        <ImageView android:id="@+id/logo" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_logo" />
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ReelBoost" android:textColor="#FFFFFF" android:textSize="26sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Make every reel hit harder" android:textColor="#F3E8FF" android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp">
+        <TextView android:id="@+id/tabToolkit" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:gravity="center" android:text="Toolkit" android:textSize="14sp" android:textStyle="bold" />
+        <TextView android:id="@+id/tabEnhance" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:gravity="center" android:text="Enhancer" android:textSize="14sp" android:textStyle="bold" />
+        <TextView android:id="@+id/tabCheck" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:gravity="center" android:text="Checklist" android:textSize="14sp" android:textStyle="bold" />
+    </LinearLayout>
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+
+        <!-- TOOLKIT -->
+        <ScrollView android:id="@+id/pageToolkit" android:layout_width="match_parent" android:layout_height="match_parent" android:scrollbars="none">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="What is your reel about?" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
+                <EditText
+                    android:id="@+id/etTopic"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/input_bg"
+                    android:hint="e.g. home workout, street food, budget travel"
+                    android:imeOptions="actionDone"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#7F78A0"
+                    android:textSize="15sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Your niche" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
+                <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:scrollbars="none">
+                    <com.google.android.material.chip.ChipGroup android:id="@+id/chipNiche" android:layout_width="wrap_content" android:layout_height="wrap_content" app:selectionRequired="true" app:singleLine="true" app:singleSelection="true" />
+                </HorizontalScrollView>
+                <TextView
+                    android:id="@+id/btnGenerate"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/btn_gradient"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="⚡  Generate boost kit"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout android:id="@+id/results" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                    <LinearLayout android:id="@+id/cardHooks" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="16dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🎣  Scroll-stopping hooks (tap to copy)" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" />
+                        <LinearLayout android:id="@+id/hooksList" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/cardCaption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="16dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="✍️  Caption" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/tvCaption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="#D6D0F0" android:textSize="14sp" />
+                        <TextView android:id="@+id/btnCopyCaption" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="10dp" android:background="@drawable/btn_outline" android:clickable="true" android:focusable="true" android:gravity="center" android:text="Copy caption" android:textColor="#FFFFFF" android:textStyle="bold" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/cardTags" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_marginBottom="24dp" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="16dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="#️⃣  Hashtags" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="A few relevant tags usually beat a wall of tags." android:textColor="#7F78A0" android:textSize="12sp" />
+                        <com.google.android.material.chip.ChipGroup android:id="@+id/chipCount" android:layout_width="wrap_content" android:layout_height="wrap_content" app:selectionRequired="true" app:singleSelection="true" />
+                        <TextView android:id="@+id/tvTags" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="#FF7AD1" android:textSize="14sp" />
+                        <TextView android:id="@+id/btnCopyTags" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="10dp" android:background="@drawable/btn_outline" android:clickable="true" android:focusable="true" android:gravity="center" android:text="Copy hashtags" android:textColor="#FFFFFF" android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ENHANCER -->
+        <ScrollView android:id="@+id/pageEnhance" android:layout_width="match_parent" android:layout_height="match_parent" android:scrollbars="none" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <TextView android:id="@+id/btnPick" android:layout_width="match_parent" android:layout_height="54dp" android:background="@drawable/btn_gradient" android:clickable="true" android:focusable="true" android:gravity="center" android:text="🎬  Choose a video" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
+
+                <LinearLayout android:id="@+id/editor" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                    <VideoView android:id="@+id/video" android:layout_width="match_parent" android:layout_height="320dp" android:layout_marginTop="14dp" />
+                    <TextView android:id="@+id/tvTrim" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textColor="#D6D0F0" android:textSize="13sp" />
+                    <com.google.android.material.slider.RangeSlider android:id="@+id/slider" android:layout_width="match_parent" android:layout_height="wrap_content" app:thumbColor="#F107A3" app:trackColorActive="#F107A3" app:trackColorInactive="#3A3260" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Look" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
+                    <com.google.android.material.chip.ChipGroup android:id="@+id/chipLook" android:layout_width="match_parent" android:layout_height="wrap_content" app:selectionRequired="true" app:singleSelection="true" />
+                    <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switchCrop" android:layout_width="match_parent" android:layout_height="wrap_content" android:checked="true" android:text="Crop to 9:16 (1080×1920)" android:textColor="#FFFFFF" />
+                    <TextView android:id="@+id/btnExport" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="14dp" android:background="@drawable/btn_gradient" android:clickable="true" android:focusable="true" android:gravity="center" android:text="🚀  Export boosted reel" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
+                    <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progress" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:visibility="gone" app:indicatorColor="#F107A3" app:trackColor="#3A3260" app:trackCornerRadius="4dp" app:trackThickness="8dp" />
+                    <TextView android:id="@+id/tvStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="#D6D0F0" android:textSize="13sp" />
+                    <TextView android:id="@+id/btnShare" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="10dp" android:layout_marginBottom="24dp" android:background="@drawable/btn_outline" android:clickable="true" android:focusable="true" android:gravity="center" android:text="📤  Share to Instagram" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- CHECKLIST -->
+        <ScrollView android:id="@+id/pageCheck" android:layout_width="match_parent" android:layout_height="match_parent" android:scrollbars="none" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <FrameLayout android:layout_width="150dp" android:layout_height="150dp" android:layout_gravity="center_horizontal">
+                    <com.google.android.material.progressindicator.CircularProgressIndicator android:id="@+id/scoreRing" android:layout_width="150dp" android:layout_height="150dp" android:max="100" app:indicatorColor="#F107A3" app:indicatorSize="140dp" app:trackColor="#2E2750" app:trackCornerRadius="6dp" app:trackThickness="12dp" />
+                    <TextView android:id="@+id/tvScore" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:text="0%" android:textColor="#FFFFFF" android:textSize="32sp" android:textStyle="bold" />
+                </FrameLayout>
+                <TextView android:id="@+id/tvScoreMsg" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" android:text="Tick what your reel already has" android:textColor="#D6D0F0" android:textSize="14sp" />
+                <LinearLayout android:id="@+id/checkList" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="vertical" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layout_marginBottom="24dp" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🕒  Best time to post" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="There is no magic hour for everyone. On a professional account open Insights → Total followers → Most active times, and post just before your audience's busiest hours." android:textColor="#D6D0F0" android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+</LinearLayout>
